@@ -390,7 +390,7 @@
       <div class="row2">
         <div style="flex:1">
           <div style="color:var(--muted);font-size:12px;margin-bottom:6px">세트</div>
-          <div class="seg" id="aiSize"><button data-n="8" aria-pressed="true">8종</button><button data-n="24">24종</button><button data-n="32">32종</button></div>
+          <div class="seg" id="aiSize"><button data-n="8" aria-pressed="true">8종</button><button data-n="24">24종</button><button data-n="32">32종</button><button data-n="48">48종</button></div>
         </div>
         <label class="switch" style="flex:1;align-self:flex-end"><input type="checkbox" id="aiTrans" checked><span class="track"></span><span class="t">투명 배경(자동 누끼)</span></label>
       </div>
@@ -1119,21 +1119,29 @@
   /* ---------- AI prompt pack ---------- */
   var EMO=[
     ["기쁨","happy and smiling cheerfully"],["활짝웃음","laughing out loud, big open smile, eyes closed"],
-    ["사랑","in love, floating hearts around, blushing"],["하트날리기","blowing a kiss with a heart"],
-    ["윙크","winking playfully with one eye, tongue out"],["슬픔","sad with teary eyes, drooping shoulders"],
-    ["펑펑울음","crying loudly with streams of tears"],["화남","angry, furrowed brows, steam puffs from head"],
-    ["삐침","sulking and pouting, arms crossed"],["놀람","shocked and surprised, wide eyes, mouth open"],
-    ["당황","flustered and panicking, sweat drops"],["부끄러움","shy and blushing, hands on cheeks"],
-    ["신남","excited and dancing joyfully"],["응원","cheering with pom-poms, energetic"],
-    ["화이팅","fighting pose, fist raised, motivated"],["엄지척","giving a thumbs up, confident smile"],
+    ["사랑","in love, floating hearts around, blushing"],["손하트","making a Korean finger heart, cute smile"],
+    ["하트날리기","blowing a kiss with a big heart"],["윙크","winking playfully with one eye, tongue out"],
+    ["슬픔","sad with teary eyes, drooping shoulders"],["펑펑울음","crying loudly with streams of tears"],
+    ["화남","angry, furrowed brows, steam puffs from head"],["삐침","sulking and pouting, arms crossed, turned away"],
+    ["놀람","shocked and surprised, wide eyes, mouth open"],["당황","flustered and panicking, sweat drops"],
+    ["부끄러움","shy and blushing, both hands on cheeks"],["신남","super excited, jumping with joy"],
+    ["춤","dancing energetically, arms up"],["응원","cheering with a glow stick, energetic"],
+    ["화이팅","fighting pose, fist raised, motivated"],["엄지척","giving a big thumbs up, confident smile"],
     ["오케이","making an OK hand sign, smiling"],["박수","clapping hands happily"],
-    ["인사","waving hello with a friendly smile"],["감동","deeply moved, sparkling teary eyes, hands clasped"],
-    ["잠","sleeping peacefully with Zzz above head"],["굿나잇","sleepy, wearing a nightcap, saying good night"],
-    ["지침","exhausted and drained, melting, dark aura"],["아픔","feeling sick, holding head, unwell"],
-    ["배고픔","hungry, drooling, holding a spoon and fork"],["생각중","thinking, hand on chin, question mark"],
-    ["질문","confused, tilting head, big question mark"],["놀라움","amazed, big exclamation mark"],
-    ["무표정","blank expressionless deadpan face"],["절규","screaming dramatically, hands on face"],
-    ["최고","feeling awesome, star-struck triumphant pose"],["커피","relaxing with a cup of coffee, cozy"]
+    ["인사","waving hello with a friendly smile"],["큰절","politely bowing with hands together, Korean greeting"],
+    ["감동","deeply moved, sparkling teary eyes, hands clasped"],["잠","sleeping peacefully with Zzz above head"],
+    ["굿나잇","sleepy in pajamas, saying good night"],["지침","exhausted and drained, melting with a dark aura"],
+    ["아픔","feeling sick, holding head, wearing a mask, unwell"],["배고픔","hungry, drooling, holding a spoon and fork"],
+    ["먹방","happily eating a big bowl of food"],["커피","relaxing with a cup of coffee, cozy"],
+    ["생각중","thinking hard, hand on chin, question mark"],["아이디어","lightbulb idea moment, finger up, excited"],
+    ["질문","confused, tilting head, big question mark"],["놀라움","amazed, mouth open, big exclamation mark"],
+    ["무표정","blank expressionless deadpan face"],["절규","screaming dramatically, both hands on face"],
+    ["최고","feeling awesome, star-struck triumphant pose"],["달리기","running fast in a hurry, motion lines"],
+    ["점프","jumping high with excitement, arms up"],["넘어짐","tripping and falling over, dizzy"],
+    ["뒹굴","rolling on the floor laughing"],["셀카","taking a selfie with a phone, peace sign"],
+    ["폰","staring at a smartphone, absorbed"],["게임","playing a video game with a controller, focused"],
+    ["부자","showing off money, sparkling rich pose"],["부탁","begging and pleading with puppy eyes, hands together"],
+    ["거절","refusing with crossed arms making an X"],["추위","cold and shivering, wrapped in a blanket"]
   ];
   var pmOverlay=$("#prompt");
   function pmModel(){return document.querySelector("#pmModel button[aria-pressed='true']").dataset.m;}
