@@ -394,6 +394,18 @@
         </div>
         <label class="switch" style="flex:1;align-self:flex-end"><input type="checkbox" id="aiTrans" checked><span class="track"></span><span class="t">투명 배경(자동 누끼)</span></label>
       </div>
+      <div id="aiRefWrap" style="display:none">
+        <div class="row2">
+          <div style="flex:1.3">
+            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">레퍼런스 이미지 <span style="color:var(--dim)">(같은 캐릭터 유지·실험적)</span></div>
+            <select class="txt" id="aiRef"><option value="">없음 (텍스트만)</option></select>
+          </div>
+          <div style="flex:1" id="aiStrWrap">
+            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">변화 강도 <span class="v" id="aiStrV" style="font-family:var(--kmono);color:var(--amber)">60</span></div>
+            <input type="range" id="aiStr" min="30" max="90" value="60">
+          </div>
+        </div>
+      </div>
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div style="color:var(--muted);font-size:12px">생성할 프롬프트 (한 줄에 하나)</div>
         <button class="btn ghost" id="aiFill" style="padding:6px 10px;font-size:12px">표정 프롬프트 채우기</button>
@@ -1183,6 +1195,7 @@
   function openAI(){
     var sp=lsGet("emoproxy");if(sp)$("#aiProxy").value=sp;
     var sk=lsGet("pollkey");if(sk)$("#aiKey").value=sk;
+    aiPopulateRef();
     aiSetProvider(aiProvider());
     if(!$("#aiPrompts").value.trim())aiFillPrompts();
     aiUpdateN();$("#aiStatus").textContent="";aiOverlay.hidden=false;
@@ -1191,7 +1204,14 @@
   function aiSetProvider(p){
     $("#aiKeyWrap").style.display=p==="free"?"":"none";
     $("#aiProxyWrap").style.display=p==="proxy"?"":"none";
+    $("#aiRefWrap").style.display=p==="proxy"?"":"none";
   }
+  function aiPopulateRef(){
+    var sel=$("#aiRef"),cur=sel.value;sel.innerHTML='<option value="">없음 (텍스트만)</option>';
+    state.items.forEach(function(it){if(it.animated||it.busy||!it.outBlob)return;var i=indexOfId(it.id);var o=document.createElement("option");o.value=it.id;o.textContent="#"+String(i+1).padStart(2,"0")+(it.aiGen?" (AI)":"");sel.appendChild(o);});
+    if(cur&&indexOfId(+cur)>=0)sel.value=cur;
+  }
+  function blobToB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]);};r.onerror=rej;r.readAsDataURL(blob);});}
   function addGeneratedImage(src,name,bgOn){
     var img=new Image();
     img.onload=function(){
@@ -1212,7 +1232,8 @@
   $("#aiKey").addEventListener("input",function(e){lsSet("pollkey",e.target.value.trim());});
   $("#aiFill").addEventListener("click",aiFillPrompts);
   $("#aiPrompts").addEventListener("input",aiUpdateN);
-  $("#aiSize").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#aiSize button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});});
+  $("#aiSize").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#aiSize button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});aiFillPrompts();});
+  $("#aiStr").addEventListener("input",function(e){$("#aiStrV").textContent=e.target.value;});
   $("#aiRun").addEventListener("click",async function(){
     if(aiRunning)return;
     var prompts=aiPromptLines();var st=$("#aiStatus");
@@ -1222,6 +1243,8 @@
     if(provider==="proxy"&&!proxy){st.textContent="프록시 URL을 먼저 넣어주세요.";return;}
     aiRunning=true;aiCancel=false;var btn=this;btn.disabled=true;btn.textContent="생성 중…";
     var okc=0,err=0,gap=provider==="free"?(key?2000:15000):600;
+    var refB64=null,strength=(+$("#aiStr").value||60)/100;
+    if(provider==="proxy"){var refId=+$("#aiRef").value||0;if(refId){var refItem=state.items[indexOfId(refId)];if(refItem&&refItem.outBlob){try{refB64=await blobToB64(refItem.outBlob);}catch(e){}}}}
     for(var i=0;i<prompts.length;i++){
       if(aiCancel)break;
       st.textContent="생성 중… "+(i+1)+" / "+prompts.length+(err?("  (실패 "+err+")"):"");
@@ -1234,7 +1257,9 @@
           var blob=await r.blob();
           addGeneratedImage(URL.createObjectURL(blob),"ai_"+String(i+1).padStart(2,"0"),transparent);okc++;
         }else{
-          var res=await fetch(proxy,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompts[i],size:"1024x1024",background:transparent?"transparent":"opaque"})});
+          var payload={prompt:prompts[i],size:"1024x1024",background:transparent?"transparent":"opaque"};
+          if(refB64){payload.image_b64=refB64;payload.strength=strength;}
+          var res=await fetch(proxy,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
           var j=await res.json();
           if(res.ok&&j.b64){addGeneratedImage("data:image/png;base64,"+j.b64,"ai_"+String(i+1).padStart(2,"0"),transparent);okc++;}
           else{err++;st.textContent="오류: "+((j&&j.error)||("HTTP "+res.status))+"  ("+(i+1)+"/"+prompts.length+")";}
