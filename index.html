@@ -434,12 +434,12 @@
       </div>
       <div>
         <div style="color:var(--muted);font-size:12px;margin-bottom:6px">화풍 / 스타일</div>
-        <input class="txt" id="pmStyle" value="simple flat cartoon sticker style, thick clean outlines, bright cheerful colors, minimal shading">
+        <input class="txt" id="pmStyle" value="flat cartoon sticker style, thick dark-brown outlines, warm yellow and brown palette, minimal shading">
       </div>
       <div class="row2">
         <div style="flex:1.4">
           <div style="color:var(--muted);font-size:12px;margin-bottom:6px">모델</div>
-          <div class="seg" id="pmModel"><button data-m="mj" aria-pressed="true">Midjourney</button><button data-m="dalle">DALL·E/Gemini</button><button data-m="sd">SD</button></div>
+          <div class="seg" id="pmModel" style="flex-wrap:wrap"><button data-m="gemini" aria-pressed="true">Gemini</button><button data-m="kling">Kling</button><button data-m="mj">Midjourney</button><button data-m="dalle">DALL·E</button><button data-m="sd">SD</button></div>
         </div>
         <div style="flex:1">
           <div style="color:var(--muted);font-size:12px;margin-bottom:6px">세트</div>
@@ -1117,41 +1117,50 @@
   });
 
   /* ---------- AI prompt pack ---------- */
+  var CHAR="Torajim, a chubby round little girl, brown bob haircut with short bangs, a yellow long-sleeve top with a small heart on the chest, brown skirt and brown shoes, thick dark-brown outlines, flat cartoon style, warm friendly look";
   var EMO=[
-    ["기쁨","happy and smiling cheerfully"],["활짝웃음","laughing out loud, big open smile, eyes closed"],
-    ["사랑","in love, floating hearts around, blushing"],["손하트","making a Korean finger heart, cute smile"],
-    ["하트날리기","blowing a kiss with a big heart"],["윙크","winking playfully with one eye, tongue out"],
-    ["슬픔","sad with teary eyes, drooping shoulders"],["펑펑울음","crying loudly with streams of tears"],
-    ["화남","angry, furrowed brows, steam puffs from head"],["삐침","sulking and pouting, arms crossed, turned away"],
-    ["놀람","shocked and surprised, wide eyes, mouth open"],["당황","flustered and panicking, sweat drops"],
-    ["부끄러움","shy and blushing, both hands on cheeks"],["신남","super excited, jumping with joy"],
-    ["춤","dancing energetically, arms up"],["응원","cheering with a glow stick, energetic"],
-    ["화이팅","fighting pose, fist raised, motivated"],["엄지척","giving a big thumbs up, confident smile"],
-    ["오케이","making an OK hand sign, smiling"],["박수","clapping hands happily"],
-    ["인사","waving hello with a friendly smile"],["큰절","politely bowing with hands together, Korean greeting"],
-    ["감동","deeply moved, sparkling teary eyes, hands clasped"],["잠","sleeping peacefully with Zzz above head"],
-    ["굿나잇","sleepy in pajamas, saying good night"],["지침","exhausted and drained, melting with a dark aura"],
-    ["아픔","feeling sick, holding head, wearing a mask, unwell"],["배고픔","hungry, drooling, holding a spoon and fork"],
-    ["먹방","happily eating a big bowl of food"],["커피","relaxing with a cup of coffee, cozy"],
-    ["생각중","thinking hard, hand on chin, question mark"],["아이디어","lightbulb idea moment, finger up, excited"],
-    ["질문","confused, tilting head, big question mark"],["놀라움","amazed, mouth open, big exclamation mark"],
-    ["무표정","blank expressionless deadpan face"],["절규","screaming dramatically, both hands on face"],
-    ["최고","feeling awesome, star-struck triumphant pose"],["달리기","running fast in a hurry, motion lines"],
-    ["점프","jumping high with excitement, arms up"],["넘어짐","tripping and falling over, dizzy"],
-    ["뒹굴","rolling on the floor laughing"],["셀카","taking a selfie with a phone, peace sign"],
-    ["폰","staring at a smartphone, absorbed"],["게임","playing a video game with a controller, focused"],
-    ["부자","showing off money, sparkling rich pose"],["부탁","begging and pleading with puppy eyes, hands together"],
-    ["거절","refusing with crossed arms making an X"],["추위","cold and shivering, wrapped in a blanket"]
+    ["토라짐","pouting and sulking, arms crossed, cheeks puffed"],["삐짐","turned away sulking, glancing back with one eye"],
+    ["흥칫","turning head away with a hmph, arms crossed"],["그래서!","hands on hips, leaning forward, confronting angrily"],
+    ["노!","both arms up shouting NO, angry, veins popping"],["빡침","furious, red face, steam bursting from head, fists clenched"],
+    ["기쁨","happy and smiling brightly, eyes curved"],["활짝웃음","laughing out loud with a big open mouth, eyes closed"],
+    ["칭찬해","clapping and smiling warmly, praising"],["손하트","making a Korean finger heart, shy smile"],
+    ["하트뿅","blowing a kiss with a winged heart floating"],["사랑","in love, hands on cheeks, hearts floating, blushing"],
+    ["윙크","winking with one eye and a playful smile"],["부탁","begging with puppy eyes, hands clasped together"],
+    ["감동","deeply touched, sparkling teary eyes, hands clasped"],["최고","giving a big thumbs up, confident proud smile"],
+    ["화이팅","cheering with both fists up, energetic"],["응원","waving pompoms, cheering happily"],
+    ["슬픔","sad face, single tear rolling down, drooping"],["펑펑울음","bawling loudly with two streams of tears"],
+    ["외로워","lonely, hugging a long body pillow, teary"],["훌쩍","sniffling sadly, small huff of breath"],
+    ["함튤어","sulky and gloomy, standing droopy with a frown"],["멘붕","dizzy and broken, spiral eyes, collapsed"],
+    ["끙","struggling on the floor, kicking legs, sweating"],["지침","exhausted, slumped over, dark aura"],
+    ["고열","sick with a fever, thermometer, wrapped in a red blanket, shivering"],["아파","unwell, holding head, wobbly"],
+    ["먹방","eating hungrily with sparkly eyes, fork and spoon up, drooling"],["배고파","hungry, holding empty bowl, drooling"],
+    ["취했어","tipsy and crying, red cheeks, soju bottles around"],["커피","cozy, holding a warm mug, gentle smile, steam"],
+    ["씻는중","brushing teeth at a sink, cheerful"],["단장","putting on lipstick with a hand mirror, pretty"],
+    ["몰래","peeking around an open door, cautious"],["언제와?","tapping wrist watch impatiently, arms crossed, annoyed"],
+    ["생각중","thinking hard, hand on chin, question mark"],["질문","confused, tilting head, big question mark"],
+    ["놀람","shocked, wide eyes and open mouth, exclamation mark"],["무표정","blank deadpan expressionless stare"],
+    ["신남","jumping with joy, arms up, excited"],["춤","dancing happily, wiggling"],
+    ["달리기","running in a hurry, motion lines"],["인사","waving hello with a friendly smile"],
+    ["큰절","bowing politely with hands together"],["잠","sleeping curled up with Zzz floating"],
+    ["굿나잇","sleepy in pajamas waving good night"],["셀카","taking a selfie, peace sign, cheerful"]
   ];
   var pmOverlay=$("#prompt");
   function pmModel(){return document.querySelector("#pmModel button[aria-pressed='true']").dataset.m;}
   function pmSize(){return +document.querySelector("#pmSize button[aria-pressed='true']").dataset.n;}
   function buildLine(desc,style,model,cref,en){
+    if(model==="gemini")return "Using the attached reference image, redraw the SAME character (identical design, colors, proportions, line style) doing this: "+en+". Keep it a clean "+style+", full body, centered, on a plain solid white background, square 1:1. Change ONLY the expression and pose — do not change the character's identity.";
+    if(model==="kling")return "Animate the attached sticker image with subtle, seamless looping motion: "+en+". Keep the character design unchanged and centered, plain background. About 5 seconds, gentle loop-friendly motion suitable for a messenger emoticon.";
     if(model==="mj"){var cr=cref.trim()?(" --cref "+cref.trim()+" --cw 100"):"";return desc+", "+en+", "+style+", isolated on plain white background, sticker illustration --ar 1:1"+cr;}
     if(model==="sd")return desc+", "+en+", "+style+", plain white background, centered, single character, full body, high quality, masterpiece";
     return "Draw "+desc+". Action/expression: "+en+". Style: "+style+". Centered on a plain white background, square 1:1 composition. Keep the character design, proportions and colors identical to the reference in every image.";
   }
   function guideFor(model){
+    if(model==="gemini"){
+      return "■ 워크플로우: 캐릭터 레퍼런스 1장을 Gemini에 올리고, 아래 프롬프트를 하나씩(또는 몇 개씩) 붙여 표정·동작 생성 → 다운로드 → 이 앱에 넣어 360² 규격·누끼·순서·ZIP.\n■ 일관성: 같은 대화에서 이어 요청하고, 매번 '같은 캐릭터 유지'를 명시하세요. 틀어지면 레퍼런스를 다시 첨부.\n■ 배경: 흰 배경으로 뽑아 앱 누끼로 투명 처리. 카카오 제출 전엔 본인이 직접 다듬어 최종화(본인 창작물 요건).";
+    }
+    if(model==="kling"){
+      return "■ 용도: 움직이는 이모티콘. 이미 만든 스티커(정지) 1장을 Kling 이미지→영상(image-to-video)에 올리고 아래 모션 프롬프트로 짧은 루프 영상 생성.\n■ 설정: 5초 내외, 모션은 작고 부드럽게(루프가 자연스럽게). 움직이는 24종 세트는 3개만 애니메이션이면 됩니다.\n■ 후처리: 영상 → 프레임 추출 → 이 앱의 '프레임 애니메이션'으로 GIF·규격화, 또는 카카오 WebP Animator에 프레임 투입.\n■ 주의: 카카오 본인 창작물 요건 — 시안/소스로 쓰고 다듬어 최종화.";
+    }
     var g="■ 워크플로우: 아래 프롬프트로 흰 배경에 생성 → 다운로드 → 이 앱에 올려 배경 제거(누끼)+360² 자동 규격화 → 제안.\n■ 일관성이 핵심 — ";
     if(model==="mj")g+="먼저 1장을 확정한 뒤 그 이미지 URL을 --cref 칸에 넣고 재생성하세요(--cw 100). 화풍은 --sref로 고정 가능.";
     else if(model==="sd")g+="레퍼런스를 IP-Adapter 또는 reference-only ControlNet에 넣고, seed를 고정하세요. 전용 캐릭터 LoRA가 있으면 가장 안정적입니다.";
@@ -1163,7 +1172,7 @@
   function pmGenerate(){
     var desc=($("#pmDesc").value.trim())||"(캐릭터 설명을 입력하세요)";
     var style=$("#pmStyle").value.trim(),model=pmModel(),n=pmSize(),cref=$("#pmCref").value||"";
-    var label=model==="mj"?"Midjourney":model==="sd"?"Stable Diffusion":"DALL·E / Gemini";
+    var label=model==="gemini"?"Gemini":model==="kling"?"Kling (모션)":model==="mj"?"Midjourney":model==="sd"?"Stable Diffusion":"DALL·E";
     var out=["# AI 프롬프트 팩 — "+label+" · "+n+"종","# 캐릭터: "+desc,"",guideFor(model),"","────────────────────",""];
     EMO.slice(0,n).forEach(function(e,i){out.push(String(i+1).padStart(2,"0")+" · "+e[0]);out.push(buildLine(desc,style,model,cref,e[1]));out.push("");});
     $("#pmOut").value=out.join("\n");
@@ -1171,6 +1180,7 @@
     $("#pmCrefWrap").style.display=model==="mj"?"":"none";
   }
   function openPrompt(){
+    if(!$("#pmDesc").value.trim())$("#pmDesc").value=CHAR;
     var n=state.target;document.querySelectorAll("#pmSize button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.n===n?"true":"false");});
     pmGenerate();pmOverlay.hidden=false;
   }
@@ -1196,11 +1206,12 @@
   function aiPromptLines(){return $("#aiPrompts").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);}
   function aiUpdateN(){$("#aiN").textContent=aiPromptLines().length;}
   function aiFillPrompts(){
-    var desc=($("#aiDesc").value.trim())||"a cute simple character";var n=aiSize();
-    var lines=EMO.slice(0,n).map(function(e){return desc+", "+e[1]+", simple flat cartoon sticker illustration, thick clean outlines, centered, full body, isolated on plain solid white background";});
+    var desc=($("#aiDesc").value.trim())||CHAR;var n=aiSize();
+    var lines=EMO.slice(0,n).map(function(e){return desc+", "+e[1]+", flat cartoon sticker illustration, thick brown outlines, minimal shading, centered, full body, isolated on plain solid white background";});
     $("#aiPrompts").value=lines.join("\n");aiUpdateN();
   }
   function openAI(){
+    if(!$("#aiDesc").value.trim())$("#aiDesc").value=CHAR;
     var sp=lsGet("emoproxy");if(sp)$("#aiProxy").value=sp;
     var sk=lsGet("pollkey");if(sk)$("#aiKey").value=sk;
     aiPopulateRef();
