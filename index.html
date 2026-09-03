@@ -241,7 +241,7 @@
       <input type="file" id="file" accept="image/*" multiple hidden />
     </div>
     <div class="tools">
-      <button class="tool" id="openai"><span class="ic">✨</span><span class="ttl">AI 이미지 생성</span><span class="dsc">Pollinations(무료) 또는 Kling AI로 표정 세트를 자동 생성합니다.</span></button>
+      <button class="tool" id="openai"><span class="ic">✨</span><span class="ttl">AI 이미지 생성</span><span class="dsc">Pollinations(무료)로 자동 생성 — Kling 등에서 만든 이미지는 위 업로드 영역에 바로 끌어다 놓으세요.</span></button>
       <button class="tool" id="opencaption" disabled><span class="ic">💬</span><span class="ttl">일괄 자막 세트</span><span class="dsc">한 캐릭터에 문구만 바꿔 대량 생성합니다.</span></button>
       <button class="tool" id="openbuilder" disabled><span class="ic">🎞️</span><span class="ttl">프레임 애니메이션</span><span class="dsc">정지 이미지 여러 장을 움직이는 GIF로 만듭니다.</span></button>
       <button class="tool" id="openprompt"><span class="ic">📝</span><span class="ttl">AI 프롬프트 팩</span><span class="dsc">외부 모델용 24/32종 표정 프롬프트를 뽑습니다.</span></button>
@@ -396,31 +396,13 @@
     </div>
     <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
       <div class="prodnote" style="margin:0">
-        <b>Claude Pro엔 이미지 생성이 없습니다.</b> 설정 없이 바로 되는 <b>Pollinations</b>(무료·키 불필요), 또는 캐릭터 일관성이 중요할 때 <b>Kling AI</b>(가입·Access/Secret Key 필요, 레퍼런스 이미지 지원) 중 골라 쓰세요.
+        <b>Claude Pro엔 이미지 생성이 없습니다.</b> 여기선 설정 없이 바로 되는 <b>Pollinations</b>(무료·키 불필요)로 시안을 뽑습니다.
+        <b>Kling AI</b>로 만들고 싶다면 klingai.com 앱(구독제)에서 직접 생성한 뒤, 다운로드한 이미지를 1단계 업로드 영역에 끌어다 놓으세요 — 규격·누끼·자막·GIF 변환 흐름은 그대로 이어집니다. (Kling은 웹 구독과 API 과금이 분리돼 있어 구독만으로는 이 모달에서 자동 생성할 수 없습니다.)
         생성 이미지는 갤러리로 들어가 규격·누끼·자막 흐름을 탑니다. 카카오 제출 전엔 시안/소스로 다듬으세요.
-      </div>
-      <div>
-        <div style="color:var(--muted);font-size:12px;margin-bottom:6px">생성 방식</div>
-        <div class="seg" id="aiProvider"><button data-p="free" aria-pressed="true">무료 (Pollinations)</button><button data-p="kling">Kling AI</button></div>
       </div>
       <div id="aiKeyWrap">
         <div style="color:var(--muted);font-size:12px;margin-bottom:6px">Pollinations 키 <span style="color:var(--dim)">(선택 · 있으면 빨라지고 워터마크 제거)</span></div>
         <input class="txt" id="aiKey" placeholder="선택 · enter.pollinations.ai 에서 무료 발급">
-      </div>
-      <div id="aiKlingWrap" style="display:none">
-        <div class="row2" style="margin-bottom:8px">
-          <div style="flex:1">
-            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">Kling Access Key</div>
-            <input class="txt" id="aiKlingAK" placeholder="Access Key" spellcheck="false">
-          </div>
-          <div style="flex:1">
-            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">Kling Secret Key</div>
-            <input class="txt" id="aiKlingSK" type="password" placeholder="Secret Key" spellcheck="false">
-          </div>
-        </div>
-        <div style="color:var(--muted);font-size:12px;margin-bottom:6px">API Base <span style="color:var(--dim)">(계정에 따라 다를 수 있음)</span></div>
-        <input class="txt" id="aiKlingBase" placeholder="https://api-singapore.klingai.com">
-        <div style="color:var(--dim);font-size:11px;margin-top:6px;line-height:1.6">키는 이 브라우저에만 저장되며 Kling API로 직접 전송됩니다. 유료·가입 API — 콘솔에서 발급받은 키를 넣으세요. 브라우저 직접 호출이 CORS로 막히면 오류 메시지로 안내됩니다.</div>
       </div>
       <div>
         <div style="color:var(--muted);font-size:12px;margin-bottom:6px">캐릭터 설명 (영어 권장)</div>
@@ -432,18 +414,6 @@
           <div class="seg" id="aiSize"><button data-n="8" aria-pressed="true">8종</button><button data-n="24">24종</button><button data-n="32">32종</button><button data-n="48">48종</button></div>
         </div>
         <label class="switch" style="flex:1;align-self:flex-end"><input type="checkbox" id="aiTrans" checked><span class="track"></span><span class="t">투명 배경(자동 누끼)</span></label>
-      </div>
-      <div id="aiRefWrap" style="display:none">
-        <div class="row2">
-          <div style="flex:1.3">
-            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">레퍼런스 이미지 <span style="color:var(--dim)">(같은 캐릭터 유지·실험적)</span></div>
-            <select class="txt" id="aiRef"><option value="">없음 (텍스트만)</option></select>
-          </div>
-          <div style="flex:1" id="aiStrWrap">
-            <div style="color:var(--muted);font-size:12px;margin-bottom:6px">변화 강도 <span class="v" id="aiStrV" style="font-family:var(--kmono);color:var(--amber)">60</span></div>
-            <input type="range" id="aiStr" min="30" max="90" value="60">
-          </div>
-        </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div style="color:var(--muted);font-size:12px">생성할 프롬프트 (한 줄에 하나)</div>
@@ -1435,76 +1405,11 @@
   }
   function openAI(){
     if(!$("#aiDesc").value.trim())$("#aiDesc").value=CHAR;
-    var sak=lsGet("klingAK");if(sak)$("#aiKlingAK").value=sak;
-    var ssk=lsGet("klingSK");if(ssk)$("#aiKlingSK").value=ssk;
-    $("#aiKlingBase").value=lsGet("klingBase")||"https://api-singapore.klingai.com";
     var sk=lsGet("pollkey");if(sk)$("#aiKey").value=sk;
-    aiPopulateRef();
-    aiSetProvider(aiProvider());
     if(!$("#aiPrompts").value.trim())aiFillPrompts();
     aiUpdateN();$("#aiStatus").textContent="";aiOverlay.hidden=false;
   }
-  function aiProvider(){return document.querySelector("#aiProvider button[aria-pressed='true']").dataset.p;}
-  function aiSetProvider(p){
-    $("#aiKeyWrap").style.display=p==="free"?"":"none";
-    $("#aiKlingWrap").style.display=p==="kling"?"":"none";
-    $("#aiRefWrap").style.display=p==="kling"?"":"none";
-  }
-  async function klingJWT(ak,sk){
-    function b64url(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
-    var now=Math.floor(Date.now()/1000);
-    var header=b64url(JSON.stringify({alg:"HS256",typ:"JWT"}));
-    var payload=b64url(JSON.stringify({iss:ak,exp:now+1800,nbf:now-5}));
-    var data=header+"."+payload;
-    var keyBuf=new TextEncoder().encode(sk);
-    var cryptoKey=await crypto.subtle.importKey("raw",keyBuf,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
-    var sigBuf=await crypto.subtle.sign("HMAC",cryptoKey,new TextEncoder().encode(data));
-    var sigB64=btoa(String.fromCharCode.apply(null,new Uint8Array(sigBuf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-    return data+"."+sigB64;
-  }
-  async function klingGenerateOne(ak,sk,base,prompt,opts,onProgress){
-    var body={model_name:"kling-v1",prompt:prompt,n:1,aspect_ratio:"1:1"};
-    if(opts&&opts.image){body.image=opts.image;body.image_fidelity=opts.strength;}
-    var token=await klingJWT(ak,sk);
-    var res=await fetch(base+"/v1/images/generations",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});
-    var j=await res.json().catch(function(){return null;});
-    if(!res.ok||!j||j.code!==0)throw new Error((j&&j.message)||("HTTP "+res.status));
-    var taskId=j.data.task_id;
-    for(var tries=0;tries<40;tries++){
-      if(onProgress)onProgress("생성 확인 중 ("+(tries+1)+")");
-      await aiSleep(3000);
-      var tk=await klingJWT(ak,sk);
-      var pr=await fetch(base+"/v1/images/generations/"+taskId,{headers:{"Authorization":"Bearer "+tk}});
-      var pj=await pr.json().catch(function(){return null;});
-      if(!pr.ok||!pj||pj.code!==0)throw new Error((pj&&pj.message)||("HTTP "+pr.status));
-      var status=pj.data.task_status;
-      if(status==="succeed"){
-        var imgs=(pj.data.task_result&&pj.data.task_result.images)||[];
-        if(!imgs.length)throw new Error("결과 이미지 없음");
-        return imgs[0].url;
-      }
-      if(status==="failed")throw new Error(pj.data.task_status_msg||"생성 실패");
-    }
-    throw new Error("시간 초과 (2분)");
-  }
-  function aiPopulateRef(){
-    var sel=$("#aiRef"),cur=sel.value;sel.innerHTML='<option value="">없음 (텍스트만)</option>';
-    state.items.forEach(function(it){if(it.animated||it.busy||!it.outBlob)return;var i=indexOfId(it.id);var o=document.createElement("option");o.value=it.id;o.textContent="#"+String(i+1).padStart(2,"0")+(it.aiGen?" (AI)":"");sel.appendChild(o);});
-    if(cur&&indexOfId(+cur)>=0)sel.value=cur;
-  }
   function blobToB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]);};r.onerror=rej;r.readAsDataURL(blob);});}
-  function refToB64(item){return new Promise(function(res,rej){
-    var img=new Image();
-    img.onload=function(){
-      var S=1024,cv=document.createElement("canvas");cv.width=S;cv.height=S;
-      var ctx=cv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,S,S);
-      var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
-      var sc=Math.min(S/iw,S/ih)*0.92,dw=iw*sc,dh=ih*sc;
-      ctx.imageSmoothingQuality="high";ctx.drawImage(img,(S-dw)/2,(S-dh)/2,dw,dh);
-      res(cv.toDataURL("image/jpeg",0.9).split(",")[1]);
-    };
-    img.onerror=rej;img.src=item.outURL;
-  });}
   function addGeneratedImage(src,name,bgOn){
     var img=new Image();
     img.onload=function(){
@@ -1521,52 +1426,29 @@
   $("#openai").addEventListener("click",openAI);
   $("#aiClose").addEventListener("click",function(){if(aiRunning)aiCancel=true;aiOverlay.hidden=true;});
   aiOverlay.addEventListener("click",function(e){if(e.target===aiOverlay){if(aiRunning)aiCancel=true;aiOverlay.hidden=true;}});
-  $("#aiProvider").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#aiProvider button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});aiSetProvider(b.dataset.p);});
-  $("#aiKlingAK").addEventListener("input",function(e){lsSet("klingAK",e.target.value.trim());});
-  $("#aiKlingSK").addEventListener("input",function(e){lsSet("klingSK",e.target.value.trim());});
-  $("#aiKlingBase").addEventListener("input",function(e){lsSet("klingBase",e.target.value.trim());});
   $("#aiKey").addEventListener("input",function(e){lsSet("pollkey",e.target.value.trim());});
   $("#aiFill").addEventListener("click",aiFillPrompts);
   $("#aiPrompts").addEventListener("input",aiUpdateN);
   $("#aiSize").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#aiSize button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});aiFillPrompts();});
-  $("#aiStr").addEventListener("input",function(e){$("#aiStrV").textContent=e.target.value;});
   $("#aiRun").addEventListener("click",async function(){
     if(aiRunning)return;
     var prompts=aiPromptLines();var st=$("#aiStatus");
     if(!prompts.length){st.textContent="생성할 프롬프트가 없습니다.";return;}
-    var provider=aiProvider(),transparent=$("#aiTrans").checked;
-    var key=$("#aiKey").value.trim();
-    var ak=$("#aiKlingAK").value.trim(),sk=$("#aiKlingSK").value.trim();
-    var base=($("#aiKlingBase").value.trim()||"https://api-singapore.klingai.com").replace(/\/+$/,"");
-    if(provider==="kling"&&(!ak||!sk)){st.textContent="Kling Access Key / Secret Key를 먼저 넣어주세요.";return;}
+    var transparent=$("#aiTrans").checked,key=$("#aiKey").value.trim();
     aiRunning=true;aiCancel=false;var btn=this;btn.disabled=true;btn.textContent="생성 중…";
-    var okc=0,err=0,gap=provider==="free"?(key?2000:15000):1200;
-    var refB64=null,strength=(+$("#aiStr").value||60)/100;
-    if(provider==="kling"){var refId=+$("#aiRef").value||0;if(refId){var refItem=state.items[indexOfId(refId)];if(refItem&&refItem.outBlob){try{refB64=await refToB64(refItem);}catch(e){}}}}
+    var okc=0,err=0,gap=key?2000:15000;
     for(var i=0;i<prompts.length;i++){
       if(aiCancel)break;
       st.textContent="생성 중… "+(i+1)+" / "+prompts.length+(err?("  (실패 "+err+")"):"");
       try{
-        if(provider==="free"){
-          var seed=Math.floor(Math.random()*1e6);
-          var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompts[i])+"?width=1024&height=1024&model=flux&seed="+seed+(key?("&nologo=true&key="+encodeURIComponent(key)):"");
-          var r=await fetch(url);
-          if(!r.ok)throw new Error("HTTP "+r.status);
-          var blob=await r.blob();
-          addGeneratedImage(URL.createObjectURL(blob),"ai_"+String(i+1).padStart(2,"0"),transparent);okc++;
-        }else{
-          var imgUrl=await klingGenerateOne(ak,sk,base,prompts[i],{image:refB64,strength:strength},function(msg){st.textContent=msg+" ("+(i+1)+"/"+prompts.length+")";});
-          var ir=await fetch(imgUrl);
-          if(!ir.ok)throw new Error("이미지 다운로드 실패 HTTP "+ir.status);
-          var iblob=await ir.blob();
-          addGeneratedImage(URL.createObjectURL(iblob),"ai_"+String(i+1).padStart(2,"0"),transparent);okc++;
-        }
-      }catch(e){
-        err++;var msg=String((e&&e.message)||e);
-        if(/Failed to fetch|NetworkError|CORS/i.test(msg))msg+=" — 브라우저 직접 호출이 CORS로 막혔을 수 있습니다. 서버/프록시가 필요할 수 있어요.";
-        st.textContent="오류: "+msg.slice(0,140)+"  ("+(i+1)+"/"+prompts.length+")";
-      }
-      if(i<prompts.length-1&&!aiCancel){st.textContent="다음 생성까지 대기… ("+(i+1)+"/"+prompts.length+" 완료"+(provider==="free"&&!key?", 무료는 약 15초 간격":"")+")";await aiSleep(gap);}
+        var seed=Math.floor(Math.random()*1e6);
+        var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompts[i])+"?width=1024&height=1024&model=flux&seed="+seed+(key?("&nologo=true&key="+encodeURIComponent(key)):"");
+        var r=await fetch(url);
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        var blob=await r.blob();
+        addGeneratedImage(URL.createObjectURL(blob),"ai_"+String(i+1).padStart(2,"0"),transparent);okc++;
+      }catch(e){err++;st.textContent="오류: "+String(e).slice(0,90)+"  ("+(i+1)+"/"+prompts.length+")";}
+      if(i<prompts.length-1&&!aiCancel){st.textContent="다음 생성까지 대기… ("+(i+1)+"/"+prompts.length+" 완료"+(!key?", 무료는 약 15초 간격":"")+")";await aiSleep(gap);}
     }
     aiRunning=false;btn.disabled=false;btn.textContent="생성 시작";
     st.textContent=(aiCancel?"중단됨. ":"")+"완료 — 성공 "+okc+"장"+(err?(", 실패 "+err):"")+". 갤러리에서 확인하세요.";
